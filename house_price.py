@@ -1,22 +1,41 @@
 
+import numpy as np
 from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, r2_score
+import matplotlib.pyplot as plt
 
-# House sizes in square feet
-sizes = [[500], [700], [900], [1100], [1300], [1500]]
+# 1. Dataset
+sizes = np.array([
+    [500], [700], [900],
+    [1100], [1300], [1500]
+])
 
-# House prices in lakhs
-prices = [20, 28, 36, 44, 52, 60]
+prices = np.array([20, 28, 36, 44, 52, 60])
 
-# Create model
+# 2. Create and train model
 model = LinearRegression()
-
-# Train model
 model.fit(sizes, prices)
 
-# Predict price for a 1200 sq ft house
-new_house = [[1200]]
+# 3. Model evaluation
+predicted_prices = model.predict(sizes)
 
-prediction = model.predict(new_house)
+mae = mean_absolute_error(prices, predicted_prices)
+accuracy = r2_score(prices, predicted_prices)
 
-print("House Size:", 1200, "sq ft")
-print("Predicted Price:", prediction[0], "Lakhs")
+# 4. Get user input
+print("\n🏠 HOUSE PRICE PREDICTION SYSTEM")
+print("--------------------------------")
+
+house_size = float(input("Enter house size (sq ft): "))
+
+if house_size <= 0:
+    print("Please enter a valid house size.")
+
+else:
+    # 5. Predict house price
+    new_house = np.array([[house_size]])
+    prediction = model.predict(new_house)[0]
+
+    print("\n📊 PREDICTION RESULT")
+    print("--------------------------------")
+    print(f"House Size       : {house_size:.0f} sq ft")
