@@ -39,3 +39,22 @@ else:
     print("\n📊 PREDICTION RESULT")
     print("--------------------------------")
     print(f"House Size       : {house_size:.0f} sq ft")
+print(f"Predicted Price  : ₹{prediction:.2f} Lakhs")
+    print(f"Mean Absolute Error: {mae:.2f} Lakhs")
+    print(f"R² Score         : {accuracy:.2f}")
+
+    # 6. Visualization
+    plt.scatter(sizes, prices, label="Actual Prices")
+    plt.plot(sizes, predicted_prices,
+             label="Prediction Line")
+
+    plt.scatter(house_size, prediction,
+                marker="*", s=200,
+                label="New Prediction")
+
+    plt.xlabel("House Size (sq ft)")
+    plt.ylabel("Price (Lakhs)")
+    plt.title("House Price Prediction")
+    plt.legend()
+    plt.grid(True)
+    plt.show()
