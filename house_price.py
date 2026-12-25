@@ -7,10 +7,10 @@ import matplotlib.pyplot as plt
 # 1. Dataset
 sizes = np.array([
     [500], [700], [900],
-    [1100], [1300], [1500]
+    [1100], [1300], [1500], [1700]
 ])
 
-prices = np.array([20, 28, 36, 44, 52, 60])
+prices = np.array([20, 28, 36, 44, 52, 60, 68])
 
 # 2. Create and train model
 model = LinearRegression()
