@@ -97,23 +97,4 @@ try:
             label="Regression Line"
         )
 
-        # New prediction
-        plt.scatter(
-            house_size, prediction,
-            color="green",
-            marker="*",
-            s=250,
-            label="New Prediction"
-        )
-
-        plt.xlabel("House Size (sq ft)")
-        plt.ylabel("House Price (Lakhs)")
-        plt.title("House Price Prediction System")
-
-        plt.legend()
-        plt.grid(alpha=0.3)
-        plt.tight_layout()
-        plt.show()
-
-except ValueError:
-    print("Invalid input! Please enter a numeric value.")
+        
