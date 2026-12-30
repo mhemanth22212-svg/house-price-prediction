@@ -52,15 +52,10 @@ print("     HOUSE PRICE PREDICTION")
 print("================================")
 
 try:
-    house_size = float(input("Enter house size (sq ft): "))
-
+    house_size = float(input("Ent
     if house_size <= 0:
-        print("Error: Enter a positive house size.")
-
-    else:
-        # --------------------------------
-        # 6. PREDICTION
-        # --------------------------------
+        print("Error: Enter a positive ho
+        # ----------------------------
 
         new_house = np.array([[house_size]])
         prediction = model.predict(new_house)[0]
